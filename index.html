@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Баг Трекер</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 20px; background:#f9fbfd; }
+    h2 { text-align:center; color:#333; }
+
+    /* Tabs */
+    .tabs { display: flex; margin-bottom: 20px; cursor: pointer; border-bottom:2px solid #ccc; }
+    .tab { padding: 10px 20px; border: 1px solid #ccc; border-bottom: none; background: #f1f1f1; margin-right:5px; border-radius:5px 5px 0 0; }
+    .tab.active { background: #fff; font-weight: bold; border-top:3px solid #007bff; color:#007bff; }
+
+    .tab-content { border: 1px solid #ccc; padding: 20px; display: none; background:#fff; border-radius:0 5px 5px 5px; }
+    .tab-content.active { display: block; }
+
+    /* Filter section */
+    .filter-section { margin-bottom: 20px; padding:10px; background:#fefefe; border:1px solid #ddd; border-radius:5px; }
+    .checkbox-group { margin-top: 10px; display:flex; flex-wrap:wrap; gap:10px; }
+    label { margin-right: 10px; }
+    select:disabled { background-color: #f0f0f0; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background:#f1f1f1; cursor:pointer; }
+    td.summary { text-align:left; }
+
+    /* Inner tabs */
+    .inner-tabs { display: flex; margin-bottom: 10px; cursor: pointer; border-bottom:2px solid #ccc; }
+    .inner-tab { padding: 8px 15px; border: 1px solid #ccc; border-bottom: none; background: #f1f1f1; margin-right:5px; border-radius:5px 5px 0 0; }
+    .inner-tab.active { background: #fff; font-weight: bold; border-top:3px solid #28a745; color:#28a745; }
+    .inner-tab-content { border: 1px solid #ccc; padding: 15px; display: none; background:#fff; border-radius:0 5px 5px 5px; }
+    .inner-tab-content.active { display: block; }
+
+    /* Data grid scrollable */
+    .data-grid { 
+        width: 100%; 
+        border-collapse: collapse; 
+        table-layout: fixed;
+        overflow: auto;
+        display: block;
+        max-height: 250px;
+    }
+    .data-grid th, .data-grid td { 
+        border: 1px solid #ccc; 
+        padding: 6px; 
+        text-align: center; 
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+    .data-grid th { background: #f9f9f9; cursor: pointer; }
+    .data-grid td.summary { text-align: left; }
+
+    /* Fixed first column */
+    .data-grid th:first-child, 
+    .data-grid td:first-child {
+        position: sticky;
+        left: 0;
+        background: #f1f1f1;
+        z-index: 2;
+    }
+
+    /* Bottom info bar */
+    .info-bar { margin-top: 10px; display: flex; gap: 20px; font-size:14px; color:#555; }
+</style>
+</head>
+<body>
+
+<h2>Баг Трекер</h2>
+
+<div class="tabs">
+    <div class="tab active" data-tab="tab1">US 8</div>
+    <div class="tab" data-tab="tab2">US 9</div>
+    <div class="tab" data-tab="tab3">US 2</div>
+</div>
+
+<!-- US8 -->
+<div id="tab1" class="tab-content active">
+    <div class="filter-section">
+        <div>
+            <label><input type="radio" name="mode8" id="simpleMode8" checked> Без фільтра (Simple mode)</label>
+            <label><input type="radio" name="mode8" id="filterMode8"> З фільтром (Filter mode)</label>
+        </div>
+
+        <div class="checkbox-group">
+            <label><input type="checkbox" id="reportIdCheckbox8" disabled> Ідентифікатор звіту</label>
+            <select id="reportIdSelect8" disabled>
+                <option value="">-- Виберіть ID --</option>
+                <option value="Bug-101">Bug-101</option>
+                <option value="Bug-105">Bug-105</option>
+                <option value="Task-202">Task-202</option>
+            </select>
+
+            <label><input type="checkbox" id="severityCheckbox8" disabled> Строгість</label>
+            <select id="severitySelect8" disabled>
+                <option value="">-- Виберіть Строгість --</option>
+                <option value="Minor">Minor</option>
+                <option value="Major">Major</option>
+                <option value="Critical">Critical</option>
+            </select>
+
+            <label><input type="checkbox" id="statusCheckbox8" disabled> Статус</label>
+            <select id="statusSelect8" disabled>
+                <option value="">-- Виберіть Статус --</option>
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Closed">Closed</option>
+            </select>
+
+            <label><input type="checkbox" id="reporterCheckbox8" disabled> Репортер</label>
+            <select id="reporterSelect8" disabled>
+                <option value="">-- Виберіть Репортера --</option>
+                <option value="Alice">Alice</option>
+                <option value="Bob">Bob</option>
+                <option value="Charlie">Charlie</option>
+            </select>
+
+            <label><input type="checkbox" id="assigneeCheckbox8" disabled> Уповноважений</label>
+            <select id="assigneeSelect8" disabled>
+                <option value="">-- Виберіть Уповноваженого --</option>
+                <option value="David">David</option>
+                <option value="Eva">Eva</option>
+                <option value="Frank">Frank</option>
+            </select>
+
+            <label><input type="checkbox" id="typeCheckbox8" disabled> Тип звіту</label>
+            <select id="typeSelect8" disabled>
+                <option value="">-- Виберіть Тип --</option>
+                <option value="Bug">Bug</option>
+                <option value="Task">Task</option>
+            </select>
+        </div>
+
+        <button id="findReportBtn8">Знайти звіт</button>
+    </div>
+
+    <table id="dataGrid8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Строгість</th>
+                <th>Статус</th>
+                <th>Репортер</th>
+                <th>Уповноважений</th>
+                <th>Тип</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- US9 -->
+<div id="tab2" class="tab-content">
+    <h3>Таблиця звітів</h3>
+    <table id="exportDataGrid9">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Строгість</th>
+                <th>Статус</th>
+                <th>Репортер</th>
+                <th>Уповноважений</th>
+                <th>Тип</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Bug-101</td>
+                <td>Minor</td>
+                <td>Open</td>
+                <td>Alice</td>
+                <td>David</td>
+                <td>Bug</td>
+            </tr>
+            <tr>
+                <td>Bug-105</td>
+                <td>Major</td>
+                <td>In Progress</td>
+                <td>Bob</td>
+                <td>Eva</td>
+                <td>Bug</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="button-group">
+        <button id="exportBtn9">Експорт звіту</button>
+        <select id="exportMenuSelect9">
+            <option value="">Дії</option>
+            <option value="export">Експортувати звіт</option>
+        </select>
+    </div>
+</div>
+
+<!-- US2 -->
+<div id="tab3" class="tab-content">
+    <div id="mainWindow">
+        <div class="inner-tabs">
+            <div class="inner-tab active" data-tab="create3">Create Report</div>
+            <div class="inner-tab" data-tab="edit3">Edit Report</div>
+            <div class="inner-tab" data-tab="find3">Find Report</div>
+            <div class="inner-tab" data-tab="export3">Export Report</div>
+            <div class="inner-tab" data-tab="accounts3">Accounts Administration</div>
+        </div>
+
+        <div id="create3" class="inner-tab-content active">
+            <button title="Click to Create Report" disabled>Create Report</button>
+            <button title="Click to Refresh">Refresh</button>
+        </div>
+
+        <div id="edit3" class="inner-tab-content">
+            <select title="Click to select the Report Id">
+                <option value="">-- Select Report Id --</option>
+                <option>Bug-101</option>
+                <option>Bug-105</option>
+                <option>Task-202</option>
+            </select>
+            <button title="Click to Open Report">Open</button>
+        </div>
+
+        <div id="find3" class="inner-tab-content">
+            <label><input type="radio" name="mode3" checked title="Simple mode activation"> Without filter</label>
+            <label><input type="radio" name="mode3" title="Filter mode activation"> With filter</label>
+            <br><br>
+            <button title="Click to Find the report">Find Report</button>
+        </div>
+
+        <div id="export3" class="inner-tab-content">
+            <button title="Click to Export Report">Export Report</button>
+        </div>
+
+        <div id="accounts3" class="inner-tab-content">
+            <button title="Click to Create Account">Create Account</button>
+            <button title="Click to Remove Account">Remove Account</button>
+            <button title="Click to Sign Out">Sign Out</button>
+        </div>
+
+        <table class="data-grid" id="reportsTable3">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Summary</th>
+                    <th>Project</th>
+                    <th>Issue Type</th>
+                    <th>Priority</th>
+                    <th>Affect Version</th>
+                    <th>Fix Version</th>
+                    <th>Reporter</th>
+                    <th>Assignee</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Due Date</th>
+                    <th>Creation Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Bug-101</td>
+                    <td class="summary">Login button not working</td>
+                    <td>WebApp</td>
+                    <td>Bug</td>
+                    <td>High</td>
+                    <td>v1.0</td>
+                    <td>v1.1</td>
+                    <td>Alice</td>
+                    <td>David</td>
+                    <td>Major</td>
+                    <td>Open</td>
+                    <td>20.09.2025</td>
+                    <td>01.09.2025</td>
+                </tr>
+                <tr>
+                    <td>Task-202</td>
+                    <td class="summary">Add password reset feature</td>
+                    <td>WebApp</td>
+                    <td>Task</td>
+                    <td>Medium</td>
+                    <td>v1.1</td>
+                    <td>v1.2</td>
+                    <td>Charlie</td>
+                    <td>Eva</td>
+                    <td>Minor</td>
+                    <td>In Progress</td>
+                    <td>01.10.2025</td>
+                    <td>05.09.2025</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info-bar">
+            <span title="Amount of reports in the system">All Reports: 2</span>
+            <span title="Amount of reports in the Data Grid">Shown Reports: 2</span>
+            <span title="User Name of current user">Current User: TestAdmin</span>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== Перемикання головних вкладок =====
+const tabs = document.querySelectorAll('.tab');
+const tabContents = document.querySelectorAll('.tab-content');
+
+tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tabContents.forEach(tc => tc.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+});
+
+// ===== US8 =====
+const checkboxes8 = [
+    { box: 'reportIdCheckbox8', select: 'reportIdSelect8', key: 'id' },
+    { box: 'severityCheckbox8', select: 'severitySelect8', key: 'severity' },
+    { box: 'statusCheckbox8', select: 'statusSelect8', key: 'status' },
+    { box: 'reporterCheckbox8', select: 'reporterSelect8', key: 'reporter' },
+    { box: 'assigneeCheckbox8', select: 'assigneeSelect8', key: 'assignee' },
+    { box: 'typeCheckbox8', select: 'typeSelect8', key: 'type' }
+];
+
+const reports8 = [
+    { id: 'Bug-101', severity: 'Minor', status: 'Open', reporter: 'Alice', assignee: 'David', type: 'Bug' },
+    { id: 'Bug-105', severity: 'Major', status: 'In Progress', reporter: 'Bob', assignee: 'Eva', type: 'Bug' },
+    { id: 'Task-202', severity: 'Critical', status: 'Closed', reporter: 'Charlie', assignee: 'Frank', type: 'Task' }
+];
+
+
+function updateMode8() {
+    const isFilter = filterMode8.checked;
+    checkboxes8.forEach(c => {
+        document.getElementById(c.box).disabled = !isFilter;
+        document.getElementById(c.select).disabled = !isFilter || !document.getElementById(c.box).checked;
+    });
+}
+
+checkboxes8.forEach(c => {
+    const box = document.getElementById(c.box);
+    const select = document.getElementById(c.select);
+    box.addEventListener('change', () => { select.disabled = !box.checked; });
+});
+
+simpleMode8.addEventListener('change', updateMode8);
+filterMode8.addEventListener('change', updateMode8);
+
+document.getElementById('findReportBtn8').addEventListener('click', () => {
+    const isFilter = filterMode8.checked;
+    const dataGridBody = document.getElementById('dataGrid8').querySelector('tbody');
+    dataGridBody.innerHTML = '';
+
+    if (!isFilter) {
+        reports8.forEach(r => {
+            const row = document.createElement('tr');
+            Object.values(r).forEach(v => row.innerHTML += `<td>${v}</td>`);
+            dataGridBody.appendChild(row);
+        });
+        return;
+    }
+
+    const activeFilters = checkboxes8.filter(c => document.getElementById(c.box).checked);
+    if (activeFilters.length === 0) { alert('The filter criteria is not defined'); return; }
+
+    for (const c of activeFilters) {
+        const select = document.getElementById(c.select);
+        if (!select.value) { alert(`${select.previousElementSibling.textContent} is not defined`); return; }
+    }
+
+    const filtered = reports8.filter(r => activeFilters.every(c => r[c.key] === document.getElementById(c.select).value));
+    if (filtered.length === 0) { alert('No Reports were found to match your search'); return; }
+
+    filtered.forEach(r => {
+        const row = document.createElement('tr');
+        Object.values(r).forEach(v => row.innerHTML += `<td>${v}</td>`);
+        dataGridBody.appendChild(row);
+    });
+});
+updateMode8();
+
+// ===== US9 =====
+function exportCSV9() {
+    const table = document.getElementById('exportDataGrid9');
+    const rows = Array.from(table.querySelectorAll('tbody tr'));
+    if (rows.length === 0) { alert('There are no reports for exporting'); return; }
+
+    let csvContent = '';
+    const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent);
+    csvContent += headers.join(',') + '\n';
+    rows.forEach(row => {
+        const cells = Array.from(row.querySelectorAll('td')).map(td => td.textContent);
+        csvContent += cells.join(',') + '\n';
+    });
+
+    const now = new Date(); const pad = n => n.toString().padStart(2, '0');
+    const filename = `ReportsInfo_${pad(now.getDate())}.${pad(now.getMonth()+1)}.${now.getFullYear()}_${pad(now.getHours())}.${pad(now.getMinutes())}.${pad(now.getSeconds())}.csv`;
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+
+    alert(`${rows.length === 1 ? 'Report' : 'Reports'} have been exported successfully\nDirectory path: C:\\Reports_Export`);
+}
+document.getElementById('exportBtn9').addEventListener('click', exportCSV9);
+document.getElementById('exportMenuSelect9').addEventListener('change', function() {
+    if (this.value === 'export') { exportCSV9(); this.value = ''; }
+});
+
+// ===== US2 =====
+const innerTabs3 = document.querySelectorAll('.inner-tab');
+const innerContents3 = document.querySelectorAll('.inner-tab-content');
+
+innerTabs3.forEach(tab => {
+    tab.addEventListener('click', () => {
+        innerTabs3.forEach(t => t.classList.remove('active'));
+        innerContents3.forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+});
+
+document.querySelectorAll('#reportsTable3 th').forEach((th, colIndex) => {
+    th.addEventListener('click', () => {
+        const tbody = th.closest('table').querySelector('tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        const isAsc = !th.classList.contains('asc');
+        rows.sort((a, b) => {
+            const aText = a.children[colIndex].textContent.trim();
+            const bText = b.children[colIndex].textContent.trim();
+            return isAsc ? aText.localeCompare(bText) : bText.localeCompare(aText);
+        });
+        tbody.innerHTML = '';
+        rows.forEach(r => tbody.appendChild(r));
+        document.querySelectorAll('#reportsTable3 th').forEach(h => h.classList.remove('asc','desc'));
+        th.classList.add(isAsc ? 'asc' : 'desc');
+    });
+});
+</script>
+
+</body>
+</html>
